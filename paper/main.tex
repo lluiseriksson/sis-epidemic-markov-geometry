@@ -49,7 +49,7 @@ We establish four self-contained, non-asymptotic structural theorems governing e
 First, we prove the global threshold dichotomy with an explicit exponential extinction rate $(1 - R_0)\gamma_{\min}$ for $R_0 < 1$, a short irreducibility proof of critical extinction at $R_0 = 1$, a closed-form supercritical prevalence envelope $\mathcal{B} = [x^-, x^+]$ for $R_0 > 1$, and the sharp nonlinear Thompson-metric contraction law $\dT(T(x), T(y)) \le \ln\bigl(e^{\dT(x,y)}/(1 - \alpha + \alpha e^{\dT(x,y)})\bigr) \le (1-\alpha)\dT(x,y)$ on $\mathcal{B}$ for the endemic fixed-point operator $T(x)_i = (Kx)_i/(1+(Kx)_i)$.
 Second, introducing the row-stochastic endemic Markov matrix $P^* = D_{x^*}^{-1} D_{1-x^*} K D_{x^*}$ with stationary distribution $\pi^*$, we prove the exact Jacobian similarity $D_{x^*}^{-1} J(x^*) D_{x^*} = -D_{\gamma/(1-x^*)}(I_n - D_{1-x^*} P^*)$, derive the exact two-sided spectral abscissa bracket $-\max_i(Bx^*)_i \le \alpha(J(x^*)) \le -\min_i(Bx^*)_i < 0$, and establish positive $M$-matrix intervention sensitivities, an exact $\pi^*$-weighted conservation identity, and universal uniform log-elasticity bounds.
 Third, we prove that the endemic Volterra--KL Lyapunov functional $V(x) = \sum_{i=1}^n \frac{\pi^*_i}{\gamma_i}(\frac{x_i}{x^*_i} - 1 - \ln\frac{x_i}{x^*_i})$ satisfies an exact nonnegative mixing-plus-saturation dissipation identity and decays globally exponentially as $V(x(t)) \le \exp(-c_0 \min_i(Bx^*)_i\, t)\, V(x(0))$ from every $x(0) \in (0,1]^n$.
-Fourth, under log-recovery control $K(u) = D_{e^{-u}} K$, we prove that the exact Hessian of $\ln R_0(u)$ is the Green--Kubo asymptotic variance matrix $D_p(2Z - I_n + \one_n p^\top)$ of the next-generation Markov chain $Q(u)$, establish its positive semidefiniteness in one line via $L^2(p)$-contractivity ($\|y\|_p^2 - \|Qy\|_p^2 \ge 0$), and derive the equalized Perron-centrality-per-cost KKT optimality law and closed-form $R_0$ lower bound.
+Fourth, under log-recovery control $K(u) = D_{e^{-u}} K$, we prove that the exact Hessian of $\ln R_0(u)$ is the symmetric part of the Green--Kubo asymptotic variance matrix $D_p(2Z - I_n + \one_n p^\top)$ of the next-generation Markov chain $Q(u)$, establish its positive semidefiniteness in one line via $L^2(p)$-contractivity ($\|y\|_p^2 - \|Qy\|_p^2 \ge 0$), and derive the equalized Perron-centrality-per-cost KKT optimality law and closed-form $R_0$ lower bound.
 All four theorems are verified across $270$ randomized network instances with zero bound violations.
 \end{abstract}
 
@@ -81,7 +81,7 @@ Throughout, $n \ge 2$, $B \in \Rnn^{n \times n}$ is irreducible, $\gamma \in \Rp
 \section{Global Threshold Dichotomy, Endemic Envelope, and Sharp Thompson Contraction}
 % ============================================================================
 
-Positive equilibria $x \in (0, 1)^n$ of \eqref{eq:sis_ode} satisfy $(1 - x_i)(Kx)_i = x_i$, which is algebraically equivalent to the fixed-point equation $x = T(x)$ for the monotone operator $T : \Rp^n \to (0, 1)^n$ defined by
+Positive equilibria $x \in (0, 1)^n$ of \eqref{eq:sis_ode} satisfy $(1 - x_i)(Kx)_i = x_i$, which is algebraically equivalent to the fixed-point equation $x = T(x)$ for the monotone operator $T : \Rnn^n \to [0, 1)^n$ (mapping $\Rp^n$ into $(0, 1)^n$) defined by
 \begin{equation}\label{eq:T_sis}
 T(x)_i := \frac{(K x)_i}{1 + (K x)_i}, \qquad i \in [n].
 \end{equation}
@@ -157,7 +157,7 @@ Assume $R_0 > 1$ with unique endemic equilibrium $x^* \in (0, 1)^n$ and endemic 
   -\max_{i \in [n]} (B x^*)_i \;\le\; \alpha\bigl(J(x^*)\bigr) \;\le\; -\min_{i \in [n]} (B x^*)_i < 0,
   \end{equation}
   where $(Bx^*)_i = \gamma_i x^*_i / (1 - x^*_i) > 0$.
-  \item[\textup{(b)}] \textbf{Positive $M$-matrix intervention law, $\pi^*$-conservation, and log-elasticity bounds.} The equilibrium map $(B, \gamma) \mapsto x^*$ is $C^\infty$ on the open supercritical domain $\{R_0(D_\gamma^{-1} B) > 1\}$, with entrywise strictly positive inverse $(-J(x^*))^{-1} > 0$. Under any infinitesimal perturbation $(\delta B, \delta\gamma)$, the first-order log-prevalence response $\delta\ln x^* := D_{x^*}^{-1}\delta x^*$ satisfies
+  \item[\textup{(b)}] \textbf{Positive $M$-matrix intervention law, $\pi^*$-conservation, and log-elasticity bounds.} On the supercritical irreducible domain $\mathcal{D}_+ := \{(B, \gamma) \in \Rnn^{n \times n} \times \Rp^n : B \text{ irreducible},\; R_0(D_\gamma^{-1} B) > 1\}$ (relatively open in $\Rnn^{n \times n} \times \Rp^n$), the equilibrium map $(B, \gamma) \mapsto x^*$ admits a local $C^\infty$ extension to an open neighborhood in $\R^{n \times n} \times \Rp^n$ around every point of $\mathcal{D}_+$, with entrywise strictly positive inverse $(-J(x^*))^{-1} > 0$. Under any infinitesimal perturbation $(\delta B, \delta\gamma)$ (setting $\delta\ln x^* := D_{x^*}^{-1}\delta x^*$ and $\delta\ln\gamma := D_\gamma^{-1}\delta\gamma$), the first-order log-prevalence response satisfies
   \begin{equation}\label{eq:sens_law}
   \delta\ln x^* = \bigl(I_n - D_{1 - x^*} P^*\bigr)^{-1} D_{1 - x^*}\!\left(D_{B x^*}^{-1}(\delta B) x^* - \delta\ln\gamma\right),
   \end{equation}
@@ -165,7 +165,7 @@ Assume $R_0 > 1$ with unique endemic equilibrium $x^* \in (0, 1)^n$ and endemic 
   \begin{equation}\label{eq:pi_cons}
   \sum_{i=1}^n \pi^*_i x^*_i (P^* \delta\ln x^*)_i = \sum_{i=1}^n \pi^*_i (1 - x^*_i)\!\left(\frac{(\delta B x^*)_i}{(B x^*)_i} - \delta\ln\gamma_i\right).
   \end{equation}
-  In particular, for a uniform proportional recovery increase ($\delta\ln\gamma = \one_n$, $\delta B = 0$) or uniform transmission cut ($\delta B = -B$, $\delta\ln\gamma = 0$), every patch satisfies the exact log-elasticity bounds
+  In particular, for a uniform proportional recovery increase ($\delta\ln\gamma = \one_n$, $\delta B = 0$) or uniform proportional transmission scaling ($\delta B = B$, $\delta\ln\gamma = 0$; equivalently, the negative response to a uniform transmission cut $\delta B = -B$), every patch satisfies the exact log-elasticity bounds
   \begin{equation}\label{eq:elast_bounds}
   \frac{1 - x^*_{\max}}{x^*_{\max}} \;\le\; -\frac{\partial \ln x^*_i}{\partial \ln\gamma_{\mathrm{unif}}} = \frac{\partial \ln x^*_i}{\partial \ln B_{\mathrm{unif}}} \;\le\; \frac{1 - x^*_{\min}}{x^*_{\min}} \qquad \forall i \in [n].
   \end{equation}
@@ -187,7 +187,7 @@ proving \eqref{eq:J_fac}. Let $M := D_{x^*}^{-1} J(x^*) D_{x^*}$. Its off-diagon
 \]
 By Perron--Frobenius / Collatz--Wielandt bounds on the nonnegative irreducible matrix $M + c I_n$, its spectral radius $\rho(M + c I_n) = \alpha(M) + c = \alpha(J(x^*)) + c$ lies in $[c - \max_i (Bx^*)_i,\; c - \min_i (Bx^*)_i]$. Subtracting $c$ establishes \eqref{eq:absc_bracket}.
 
-(b) Consider the smooth defining map $G(x, B, \gamma) := (\one_n - x) \circ (Bx) - D_\gamma x$ on $(0, 1)^n \times \Rnn^{n \times n} \times \Rp^n$. At $(x^*, B, \gamma)$, $\partial_x G = J(x^*)$ is invertible by \eqref{eq:absc_bracket}, so the implicit function theorem guarantees $C^\infty$ smoothness of $(B, \gamma) \mapsto x^*$ on the supercritical set. Because $\rho(D_{1 - x^*} P^*) \le 1 - x^*_{\min} < 1$ and $P^*$ is irreducible, the Neumann series $(I_n - D_{1 - x^*} P^*)^{-1} = \sum_{k=0}^\infty (D_{1 - x^*} P^*)^k$ converges and is entrywise strictly positive, whence $(-J(x^*))^{-1} = D_{x^*}(I_n - D_{1 - x^*} P^*)^{-1} D_{(1 - x^*)/\gamma} D_{x^*}^{-1} > 0$. Differentiating $G(x^*, B, \gamma) = 0$ gives $-J(x^*)\delta x^* = D_{1 - x^*}(\delta B)x^* - D_{x^*}\delta\gamma$. Substituting $-J(x^*)\delta x^* = D_{x^*} D_{\gamma/(1 - x^*)}(I_n - D_{1 - x^*} P^*)\delta\ln x^*$ and left-multiplying by $D_{(1 - x^*)/\gamma} D_{x^*}^{-1}$ (using $\frac{(1 - x^*_i)^2}{\gamma_i x^*_i} = \frac{1 - x^*_i}{(Bx^*)_i}$) yields
+(b) The defining map $G(x, B, \gamma) := (\one_n - x) \circ (Bx) - D_\gamma x$ is $C^\infty$ on the open ambient space $\R^n \times \R^{n \times n} \times \Rp^n$. At any $(B, \gamma) \in \mathcal{D}_+$ with unique positive equilibrium $x^* \in (0, 1)^n$, $\partial_x G(x^*, B, \gamma) = J(x^*)$ is invertible by \eqref{eq:absc_bracket}, so the implicit function theorem yields a unique local $C^\infty$ solution branch $(B', \gamma') \mapsto x^*(B', \gamma') \in (0, 1)^n$ on an open neighborhood of $(B, \gamma)$ in $\R^{n \times n} \times \Rp^n$ (which coincides with the unique endemic equilibrium on $\mathcal{D}_+$, including at boundary faces where some $B_{ij} = 0$). Because $\rho(D_{1 - x^*} P^*) \le 1 - x^*_{\min} < 1$ and $P^*$ is irreducible, the Neumann series $(I_n - D_{1 - x^*} P^*)^{-1} = \sum_{k=0}^\infty (D_{1 - x^*} P^*)^k$ converges and is entrywise strictly positive, whence $(-J(x^*))^{-1} = D_{x^*}(I_n - D_{1 - x^*} P^*)^{-1} D_{(1 - x^*)/\gamma} D_{x^*}^{-1} > 0$. Differentiating $G(x^*, B, \gamma) = 0$ gives $-J(x^*)\delta x^* = D_{1 - x^*}(\delta B)x^* - D_{x^*}\delta\gamma$. Substituting $-J(x^*)\delta x^* = D_{x^*} D_{\gamma/(1 - x^*)}(I_n - D_{1 - x^*} P^*)\delta\ln x^*$ and left-multiplying by $D_{(1 - x^*)/\gamma} D_{x^*}^{-1}$ (using $\frac{(1 - x^*_i)^2}{\gamma_i x^*_i} = \frac{1 - x^*_i}{(Bx^*)_i}$) yields
 \begin{equation}\label{eq:sens_lin}
 \bigl(I_n - D_{1 - x^*} P^*\bigr)\delta\ln x^* = D_{1 - x^*}\!\left(D_{B x^*}^{-1}(\delta B)x^* - \delta\ln\gamma\right),
 \end{equation}
@@ -215,7 +215,7 @@ Assume $R_0 > 1$ with unique endemic equilibrium $x^* \in (0, 1)^n$ and endemic 
   \dot{V}(x) = -\sum_{i,j=1}^n \pi^*_i P^*_{ij}\,\phi\!\left(\frac{z_j}{z_i}\right) - \sum_{i=1}^n \pi^*_i \frac{x^*_i}{1 - x^*_i}\,\frac{(z_i - 1)^2}{z_i}\,(P^* z)_i \;\le\; 0,
   \end{equation}
   with $\dot{V}(x) = 0$ on $(0, 1]^n$ if and only if $x = x^*$.
-  \item[\textup{(b)}] \textbf{Global non-asymptotic exponential contraction.} For every $c \in (0, 1]$, the lower cone $\mathcal{C}_c := \{x \in (0, 1]^n : x \ge c x^*\}$ is positively invariant under \eqref{eq:sis_ode}. Consequently, for every initial condition $x(0) \in (0, 1]^n$, setting $c_0 := \min\!\bigl\{1,\, \min_{j \in [n]} (x_j(0) / x^*_j)\bigr\} \in (0, 1]$, the trajectory $x(t)$ satisfies
+  \item[\textup{(b)}] \textbf{Global non-asymptotic exponential contraction.} For every $c \in (0, 1]$, the compact order box $\mathcal{C}_c := \{x \in [0, 1]^n : c x^* \le x \le \one_n\} \subset (0, 1]^n$ is positively invariant under \eqref{eq:sis_ode}. Consequently, for every initial condition $x(0) \in (0, 1]^n$, setting $c_0 := \min\!\bigl\{1,\, \min_{j \in [n]} (x_j(0) / x^*_j)\bigr\} \in (0, 1]$, the trajectory $x(t)$ satisfies
   \begin{equation}\label{eq:V_exp}
   V(x(t)) \;\le\; \exp\!\left(-c_0 \min_{i \in [n]} (B x^*)_i \cdot t\right) V(x(0)) \qquad \forall t \ge 0.
   \end{equation}
@@ -260,7 +260,7 @@ and define the \emph{next-generation Markov chain}
 \begin{equation}\label{eq:Q_u}
 Q(u) := \frac{1}{R_0(u)} D_{w(u)}^{-1} K(u) D_{w(u)},
 \end{equation}
-which is irreducible and row-stochastic with unique stationary distribution $p(u)^\top Q(u) = p(u)^\top$. Because $1$ is a simple eigenvalue of $Q(u)$, the matrix $I_n - Q(u) + \one_n p(u)^\top$ is invertible (even when $Q(u)$ is periodic), and the \emph{fundamental matrix} (group inverse) of $Q(u)$ is well defined by
+which is irreducible and row-stochastic with unique stationary distribution $p(u)^\top Q(u) = p(u)^\top$. Because $1$ is a simple eigenvalue of $Q(u)$, the matrix $I_n - Q(u) + \one_n p(u)^\top$ is invertible (even when $Q(u)$ is periodic), and the \emph{group inverse} $Z(u) := (I_n - Q(u))^\#$ (obtained by subtracting the rank-one projection $\one_n p(u)^\top$ from the Kemeny--Snell fundamental matrix) is well defined by
 \begin{equation}\label{eq:Z_fund}
 Z(u) := \bigl(I_n - Q(u) + \one_n p(u)^\top\bigr)^{-1} - \one_n p(u)^\top.
 \end{equation}
@@ -378,7 +378,7 @@ The four theorems above show that two canonical Markov chains—the endemic chai
 \end{enumerate}
 
 \section*{Reproducibility and Data Availability}
-All analytical verifications, unit tests, and figure generation scripts are openly archived under the MIT license (version \texttt{v1.0.0}) at:\\
+All analytical verifications, unit tests, and figure generation scripts are openly archived under the MIT license (version \texttt{v1.0.1}) at:\\
 \url{https://github.com/lluiseriksson/sis-epidemic-markov-geometry}.
 
 \begin{thebibliography}{10}
