@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Endemic Markov Factorization, Sharp Thompson Contraction, Volterra-KL Lyapunov Laws, and Green-Kubo Perron-Centrality Control for Multigroup SIS Epidemic Networks"
+message: "If you use this software or manuscript, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+version: "v1.0.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/sis-epidemic-markov-geometry"
+url: "https://airr.science/papers/ARR-2026-352ESGYHXQ9Y0VDJ/"
